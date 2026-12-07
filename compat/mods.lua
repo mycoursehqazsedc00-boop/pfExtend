@@ -112,6 +112,9 @@ function pfExtendMods.GetItemMeta(itemId)
                 if ok and type(displayId) == "number" and displayId > 0 then
                     local okTex, tex = pcall(GetItemIconTexture, displayId)
                     if okTex and type(tex) == "string" and tex ~= "" then
+                        if not string.find(tex, "\\", 1, true) then
+                            tex = "Interface\\Icons\\" .. tex
+                        end
                         texture = tex
                         pfExtendMods._iconCache[itemId] = tex
                     else
